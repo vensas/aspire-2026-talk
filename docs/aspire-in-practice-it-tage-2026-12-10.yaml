@@ -55,7 +55,7 @@ slides:
       title: Aspire on its own
       text: Not tied to .NET releases. Its own version numbers.
   - type: text
-    text: This talk uses Aspire 13.6 on .NET 10.
+    text: This talk uses Aspire 17 on .NET 10.
 - id: demo-app
   layout: content
   blocks:
@@ -99,8 +99,8 @@ slides:
         language: csharp
         filename: AppHost.cs
         code: |
-          var server = builder
-            .AddProject<Projects.CookieJar_Server>("server")
+          var server = builder.AddDotnetProject(
+              "server", "../CookieJar.Server")
             .WithReference(db).WaitFor(db)
             .WithReference(rabbitmq).WaitFor(rabbitmq)
             .WithReplicas(2);
@@ -138,7 +138,7 @@ slides:
         text: The two replicas take turns. RabbitMQ gives each event to one of them.
     - - type: image
         src: img/dashboard-traces.png
-        alt: The traces page. The cookie-taken events go to server-juwhhcaw and server-nsfcsabm in turns.
+        alt: The traces page. The cookie-taken events go to server-qxpskdds and server-mnqvkdec in turns.
 - id: parameters
   layout: content
   blocks:
@@ -165,7 +165,7 @@ slides:
                   ?? "100");
     - - type: image
         src: img/dashboard-parameters.png
-        alt: The parameters tab in the dashboard. cookie-jar-capacity is 100, rabbitmq-password is hidden.
+        alt: The value card of cookie-jar-capacity in the dashboard. The value is 100. You can set it and save it to the user secrets.
       - type: callout
         variant: warning
         title: Watch out
@@ -234,7 +234,7 @@ slides:
   blocks:
   - type: heading
     label: Testing
-    title: Prepare the AppHost for the test
+    title: The test owns its copy of the app model
   - type: text
     text: Before <code>BuildAsync()</code>, the test can change the app model. Three changes make the test reliable.
   - type: code
@@ -460,8 +460,8 @@ slides:
     columns:
     - - type: callout
         variant: warning
-        title: Kubernetes is a preview
-        text: The Helm chart is a start, not the final chart. Plan time to complete it.
+        title: Kubernetes is stable
+        text: Use Helm 4. The chart has no health probes yet. Plan time to complete it.
     - - type: callout
         variant: trust
         title: Kamal
@@ -500,16 +500,16 @@ slides:
               - ConnectionStrings__cookiejardb
           accessories:
             postgres:
-              image: docker.io/library/postgres:18.3
+              image: docker.io/library/postgres:18.6
   - type: columns
     widths:
     - 5
     - 5
     columns:
     - - type: callout
-        variant: warning
-        title: Experimental API
-        text: "<code>ASPIREPIPELINES001</code>"
+        variant: trust
+        title: Stable API
+        text: 'Aspire 17: the pipeline API is stable.'
     - - type: callout
         variant: trust
         title: Install
@@ -524,7 +524,7 @@ slides:
     text: The MCP server gives the agent the resources, logs and traces of the running app. Not only the code.
   - type: code
     language: bash
-    code: 'aspire agent init    # writes the MCP configuration for Claude Code, Copilot and others
+    code: 'aspire agent init    # sets up MCP and the Aspire skills for Claude Code, Copilot or OpenCode
 
       '
   - type: columns
@@ -554,7 +554,7 @@ slides:
     - title: Test with the real AppHost and two replicas.
       text: Aspire.Hosting.Testing shows the problems that one instance hides.
     - title: Deploy from the same app model.
-      text: Azure and Compose are stable. Kubernetes is in preview. Kamal is a community package.
+      text: Azure, Compose and Kubernetes are stable. Kamal is a community package.
     - title: 'AI: give the agent the running app with Aspire MCP.'
       text: Resources, logs and traces are the context. A human decides on the fix.
   - type: columns
