@@ -1,3 +1,4 @@
+using Aspire.Hosting.Dotnet;
 using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
 using Aspire.Hosting.Testing;
@@ -17,7 +18,7 @@ public sealed class AppModelTests
         await using var builder = await DistributedApplicationTestingBuilder.CreateAsync<Projects.CookieJar_AppHost>(
             ["Parameters:rabbitmq-password=unused"], CancellationToken);
 
-        var server = builder.Resources.OfType<ProjectResource>().Single(r => r.Name == "server");
+        var server = builder.Resources.OfType<DotnetProjectResource>().Single(r => r.Name == "server");
 
         Assert.Equal(2, server.GetReplicaCount());
         Assert.Contains(server.Annotations.OfType<HealthCheckAnnotation>(), a => a.Key.StartsWith("server_"));

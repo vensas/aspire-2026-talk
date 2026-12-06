@@ -72,7 +72,7 @@ var db = postgres.AddDatabase("cookiejardb");
 var rabbitmq = builder.AddRabbitMQ("messaging", password: rabbitPassword)
     .WithManagementPlugin();
 
-var server = builder.AddProject<Projects.CookieJar_Server>("server")
+var server = builder.AddDotnetProject("server", "../CookieJar.Server")
     .WithReference(db)
     .WaitFor(db)
     .WithReference(rabbitmq)

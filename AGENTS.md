@@ -8,14 +8,14 @@ DO NOT include the content of `AGENTS.md` in the presentation outline.
 
 A small distributed app that tracks the fill level of an office cookie jar in real time. UI and labels are in German. Three languages/runtimes to demonstrate Aspire's tech-stack independence.
 
-`src/` contains the Aspire demo app (Aspire SDK 13.6.4, net10.0). `aspire.config.json` in `src/` points the Aspire CLI at the AppHost.
+`src/` contains the Aspire demo app (Aspire 17.0.1, net10.0; the AppHost uses `Microsoft.NET.Sdk` with `Aspire.Hosting.AppHost` + `Aspire.Hosting.Dotnet`, not the obsolete `Aspire.AppHost.Sdk`). `aspire.config.json` in `src/` points the Aspire CLI at the AppHost.
 
 ### Talk versions
 
 | Event | Slides | Demo state |
 |---|---|---|
 | DWX 2026 (30.06.2026) | `docs/aspire-in-der-praxis-dwx-2026-06-30.html` (+ `.pdf`) | git tag `dwx-2026` (Aspire 13.4.6, custom Kamal pipeline step) — DO NOT modify the DWX slides |
-| IT-Tage 2026 (Do 10.12.2026, 09:00–09:45, Frankfurt) | `docs/aspire-in-practice-it-tage-2026-12-10.yaml` → `.pdf` (English, ASD-STE100), speaker notes in `docs/aspire-in-practice-it-tage-2026-12-10-notes.md` | current `src/` (Aspire 13.6.4, `Vensas.Aspire.Hosting.Kamal`, `CookieJar.Tests`) |
+| IT-Tage 2026 (Do 10.12.2026, 09:00–09:45, Frankfurt) | `docs/aspire-in-practice-it-tage-2026-12-10.yaml` → `.pdf` (English, ASD-STE100), speaker notes in `docs/aspire-in-practice-it-tage-2026-12-10-notes.md` | current `src/` (Aspire 17.0.1, `Vensas.Aspire.Hosting.Kamal` 0.2.0, `CookieJar.Tests`) |
 
 All decks live in `docs/`, named `<title>-<event>-<date>` like in `../playwright-2026-talk`. `docs/avatar.png` and `docs/dwx-feedback-qr-code.png` belong to the DWX HTML deck (relative links) — keep them beside it.
 
@@ -105,10 +105,10 @@ Reads `ConnectionStrings__messaging` from the environment (Aspire injects this).
 
 ### AppHost highlights
 
-- Server: `WithReplicas(2)`, `WithHttpHealthCheck("/health")`, `WithExternalHttpEndpoints()`
+- Server: `AddDotnetProject("server", "../CookieJar.Server")` (path-based, not `AddProject<Projects.…>`, which is obsolete in Aspire 17), `WithReplicas(2)`, `WithHttpHealthCheck("/health")`, `WithExternalHttpEndpoints()`
 - PgAdmin and RabbitMQ management plugin included in run mode
 - `cookie-sensor` is declared after `server` on purpose: the Kamal publisher makes the first app the primary one that owns the accessories
-- `AspireUseCliBundle=false` + `NoWarn ASPIRE010`: orchestration (DCP, dashboard) comes from NuGet for reproducible tests
+- Orchestration (DCP, dashboard) comes from the Aspire CLI bundle — Aspire 17 requires it (`ASPIRE013`, cannot be suppressed). Tests and `aspire run` need an installed Aspire CLI that matches the package version
 
 ## Tests
 
@@ -118,7 +118,7 @@ dotnet run --project src/CookieJar.Tests -- -explicit only     # known SSE-per-r
 ```
 
 - `AppModelTests` — builds the app model only (no containers): replicas, `WaitFor`, health check, capacity parameter
-- `CookieJarAppFixture` — collection fixture that starts the AppHost once: removes PgAdmin, `frontend*` and `cookie-sensor*` resources (incl. the npm/pip installer resources Aspire 13.6 adds), removes the Postgres data volume, passes parameters as args (`Parameters:rabbitmq-password=e2e-test`, `Parameters:cookie-jar-capacity=42`), discovers per-replica URLs from `ASPNETCORE_URLS`
+- `CookieJarAppFixture` — collection fixture that starts the AppHost once: removes PgAdmin, `frontend*` and `cookie-sensor*` resources (incl. the npm/pip installer resources Aspire adds), removes the Postgres data volume, passes parameters as args (`Parameters:rabbitmq-password=e2e-test`, `Parameters:cookie-jar-capacity=42`), discovers per-replica URLs from `ASPNETCORE_URLS`
 - `CookieJarTests` — refill uses the capacity parameter; a `cookie-taken` message published to RabbitMQ is visible on both replicas; both replicas log the migration lock (read through `ResourceLoggerService`); resets the level via SQL before each test
 - Stopping/starting RabbitMQ via `ResourceCommandService` inside a test hung the run (`WaitForResourceHealthyAsync` fails right after a restart) — avoid restart-based chaos tests here
 
@@ -156,7 +156,7 @@ dotnet ef migrations add <Name> --project src/CookieJar.Server
 
 Do NOT use dynamic values (e.g. `DateTime.UtcNow`) in `HasData` seed calls — use static hardcoded values.
 
-The server migrates at startup with `app.MigrateWithLockAsync()` (`Data/DatabaseMigrationExtensions.cs`): a PostgreSQL session advisory lock (`pg_advisory_lock`) around `MigrateAsync`, so the two replicas never migrate at the same time. It logs `Acquired the migration lock` / `Released the migration lock`; `BothReplicas_MigrateUnderTheLock` checks this. Keep the connection open between lock and unlock — the lock belongs to the session.
+The server migrates at startup with `app.MigrateWithLockAsync()` (`Data/DatabaseMigrationExtensions.cs`): a PostgreSQL session advisory lock (`pg_advisory_lock`) around `MigrateAsync`, so the two replicas never migrate at the same time. Before the lock it creates the database if it does not exist — `aspire run` creates it, a deployment (Compose, Kubernetes, Kamal) does not; a `DuplicateDatabase` error from the other replica is ignored. It logs `Acquired the migration lock` / `Released the migration lock`; `BothReplicas_MigrateUnderTheLock` checks this. Keep the connection open between lock and unlock — the lock belongs to the session.
 
 ## Build
 
@@ -171,9 +171,9 @@ Three publish targets wired in `AppHost.cs` via `PUBLISH_TARGET` env var:
 | `PUBLISH_TARGET` | Mechanism | Notes |
 |---|---|---|
 | `docker-compose` | `AddDockerComposeEnvironment` | Stable; health checks patched by `2-fix.sh` |
-| `kubernetes` | `AddKubernetesEnvironment` | Preview; Helm chart, volume name dots + probes patched by `2-fix.sh` |
+| `kubernetes` | `AddKubernetesEnvironment` | Stable since Aspire 17, needs Helm 4; volume name dots + probes still patched by `2-fix.sh` |
 | `kamal` | `AddKamalEnvironment` ([Vensas.Aspire.Hosting.Kamal](https://github.com/vensas/aspire-hosting-kamal)) | Open-source NuGet package, not an official Aspire provider |
 
-**Kamal** (`Vensas.Aspire.Hosting.Kamal` 0.1.1, requires Aspire ≥ 13.5.2): `AddKamalEnvironment("kamal")` with `WithServers`, `WithRegistry`, `WithProxyHostSuffix` (`<vm-ip>.nip.io`), `SshUser=ubuntu`, `BuilderArch=arm64`, `ImageNamespace=cookiejar`, proxy SSL disabled. Server IP and registry come from the `KAMAL_SERVER` / `KAMAL_REGISTRY` env vars set by `deploy/kamal/2-publish.sh`. `PublishAsKamalService` sets the proxy health check (`/health` for server, `/` for frontend). Output: `config/deploy.yml` (server + postgres/messaging accessories), `config/deploy.frontend.yml`, `config/deploy.cookie-sensor.yml`, `.kamal/secrets` (env references only), `Dockerfile.server`. `src/.dockerignore` keeps `node_modules`, `.venv`, `bin`, `obj` out of the `src` build context. The DWX custom `KamalPipelineStep` lives only at tag `dwx-2026`.
+**Kamal** (`Vensas.Aspire.Hosting.Kamal` 0.2.0, requires Aspire ≥ 17.0.0): `AddKamalEnvironment("kamal")` with `WithServers`, `WithRegistry`, `WithProxyHostSuffix` (`<vm-ip>.nip.io`), `SshUser=ubuntu`, `BuilderArch=arm64`, `ImageNamespace=cookiejar`, proxy SSL disabled. Server IP and registry come from the `KAMAL_SERVER` / `KAMAL_REGISTRY` env vars set by `deploy/kamal/2-publish.sh`. `PublishAsKamalService` sets the proxy health check (`/health` for server, `/` for frontend). Output: `config/deploy.yml` (server + postgres/messaging accessories), `config/deploy.frontend.yml`, `config/deploy.cookie-sensor.yml`, `.kamal/secrets` (env references only), `Dockerfile.server`. `src/.dockerignore` keeps `node_modules`, `.venv`, `bin`, `obj` out of the `src` build context. The DWX custom `KamalPipelineStep` lives only at tag `dwx-2026`.
 
 Pre-generated artifacts and numbered shell scripts live in `deploy/` — see `deploy/README.md`.
