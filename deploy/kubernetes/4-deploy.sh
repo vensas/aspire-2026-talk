@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Deploys the generated Helm chart to the current kubectl context.
+# Deploys the generated Helm chart to the local minikube cluster (KUBE_CONTEXT, default minikube).
+# The context is explicit, so a different current kubectl context is never touched.
 # Run from the repository root after 3-build.sh.
 set -euo pipefail
 
@@ -12,6 +13,7 @@ if [[ ! -d "$HELM" ]]; then
 fi
 
 # Override defaults — edit or pass via environment
+KUBE_CONTEXT="${KUBE_CONTEXT:-minikube}"
 REGISTRY="${REGISTRY:-localhost}"
 SERVER_IMAGE="${SERVER_IMAGE:-$REGISTRY/server:latest}"
 FRONTEND_IMAGE="${FRONTEND_IMAGE:-$REGISTRY/frontend:latest}"
@@ -21,6 +23,7 @@ RABBITMQ_PASSWORD="${RABBITMQ_PASSWORD:-rabbitmq}"
 COOKIE_JAR_CAPACITY="${COOKIE_JAR_CAPACITY:-100}"
 
 helm upgrade --install cookiejar "$HELM" \
+  --kube-context "$KUBE_CONTEXT" \
   --namespace cookiejar \
   --create-namespace \
   --set parameters.server.server_image="$SERVER_IMAGE" \

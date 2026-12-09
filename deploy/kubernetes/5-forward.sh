@@ -4,6 +4,7 @@
 set -euo pipefail
 
 PORT="${PORT:-8080}"
+KUBE_CONTEXT="${KUBE_CONTEXT:-minikube}"
 
 echo "Forwarding http://localhost:$PORT → frontend-service:3000 (Ctrl+C to stop)"
-kubectl port-forward -n cookiejar svc/frontend-service "$PORT:3000"
+kubectl --context "$KUBE_CONTEXT" port-forward -n cookiejar svc/frontend-service "$PORT:3000"
