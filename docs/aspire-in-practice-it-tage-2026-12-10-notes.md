@@ -1,6 +1,6 @@
 # Speaker notes — Aspire in Practice, IT-Tage 2026
 
-Thursday 10 December 2026, 09:00–09:45, Frankfurt. The slides do not show the demo commands; they are here.
+Thursday 10 December 2026, 09:00–09:45, Frankfurt. The slides mark each demo with a "▶ Demo" badge. The exact commands and the preparation are in [demo-script.md](demo-script.md).
 
 Before slide 1: the IT-Tage title slide (`it-tage-2026-cover.pptx`) with the official session title. Show it while the room fills.
 

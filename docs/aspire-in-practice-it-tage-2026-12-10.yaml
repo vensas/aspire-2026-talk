@@ -4,7 +4,7 @@ date: '2026-12-10'
 output_file: aspire-in-practice-it-tage-2026-12-10
 lang: en
 title: Aspire in Practice
-theme: dark
+theme: contrast
 type: slides
 slides:
 - id: cover
@@ -19,9 +19,9 @@ slides:
     - - alt: Sven Hennessen
         src: avatar.jpg
         type: image
-      - text: <strong style="color:var(--text-primary);font-size:19px;">Sven Hennessen</strong><br><span style="color:var(--text-accent);">vensas GmbH</span>
+      - text: <strong style="color:var(--text-primary);font-size:19px;">Sven Hennessen</strong>
         type: text
-    - - text: <div style="flex:1;height:100%;box-sizing:border-box;margin:0;padding:20px 24px;background:rgba(106,190,167,0.10);border:1px solid rgba(106,190,167,0.35);border-radius:10px;display:flex;flex-direction:column;justify-content:center;gap:16px;"> <div style="display:flex;gap:12px;align-items:flex-start;"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;"><strong style="color:var(--text-accent);">Almost 20 years</strong> of software development and architecture</span></div> <div style="display:flex;gap:12px;align-items:flex-start;"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;"><strong style="color:var(--text-accent);">Co-founder and co-managing director</strong> of vensas GmbH, founded in 2023</span></div> <div style="display:flex;gap:12px;align-items:flex-start;"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;">Consulting and development of <strong style="color:var(--text-accent);">business software</strong> for medium-sized companies</span></div> <div style="display:flex;gap:12px;align-items:flex-start;"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;">Away from the computer — <strong style="color:var(--text-accent);">hiking</strong>, <strong style="color:var(--text-accent);">cycling</strong> and <strong style="color:var(--text-accent);">snowboarding</strong></span></div> </div>
+    - - text: <div style="flex:1;height:100%;box-sizing:border-box;margin:0;padding:20px 24px;background:rgba(106,190,167,0.10);border:1px solid rgba(106,190,167,0.35);border-radius:10px;display:flex;flex-direction:column;justify-content:center;gap:16px;"> <div style="display:flex;gap:12px;align-items:flex-start;"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;"><strong style="color:var(--text-accent);">Almost 20 years</strong> of software development and architecture</span></div> <div style="display:flex;gap:12px;align-items:flex-start;"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;"><strong style="color:var(--text-accent);">Co-founder and co-managing director</strong> of vensas GmbH, founded in 2023</span></div> <div style="display:flex;gap:12px;align-items:flex-start;"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;">Consulting and software development in <strong style="color:var(--text-accent);">production critical environments</strong> (e.g. ERP procurement &amp; industrial MES)</span></div> <div style="display:flex;gap:12px;align-items:flex-start;"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;">Away from the computer — <strong style="color:var(--text-accent);">hiking</strong>, <strong style="color:var(--text-accent);">cycling</strong> and <strong style="color:var(--text-accent);">snowboarding</strong></span></div> </div>
         type: text
     type: columns
     widths:
@@ -64,8 +64,8 @@ slides:
     title: 'The demo app: the cookie jar'
   - type: columns
     widths:
-    - 6
-    - 4
+    - 7.4
+    - 2.6
     columns:
     - - type: text
         text: A sensor takes cookies from the office cookie jar. The page shows the fill level in real time.
@@ -116,6 +116,8 @@ slides:
     - - type: image
         src: img/dashboard-graph.png
         alt: The resource graph in the Aspire dashboard. Two server replicas, postgres, messaging, cookie-sensor and frontend. All are healthy.
+  - type: text
+    text: <div class="slide-badge" style="position:absolute;top:28px;right:40px;padding:4px 10px;border:1.5px solid var(--color-accent);border-radius:999px;color:var(--text-accent);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;line-height:1;">▶ Demo</div>
 - id: dashboard
   layout: content
   blocks:
@@ -124,8 +126,8 @@ slides:
     title: Logs, traces and metrics in one dashboard
   - type: columns
     widths:
-    - 4
-    - 6
+    - 5
+    - 5
     columns:
     - - type: list
         title: What you get
@@ -138,7 +140,9 @@ slides:
         text: The two replicas take turns. RabbitMQ gives each event to one of them.
     - - type: image
         src: img/dashboard-traces.png
-        alt: The traces page. The cookie-taken events go to server-qxpskdds and server-mnqvkdec in turns.
+        alt: The traces page. The cookie-taken events go to the two server replicas in turns.
+  - type: text
+    text: <div class="slide-badge" style="position:absolute;top:28px;right:40px;padding:4px 10px;border:1.5px solid var(--color-accent);border-radius:999px;color:var(--text-accent);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;line-height:1;">▶ Demo</div>
 - id: parameters
   layout: content
   blocks:
@@ -169,7 +173,7 @@ slides:
       - type: callout
         variant: warning
         title: Watch out
-        text: AddParameter(name, "100") sets a constant value. Aspire then ignores the configuration. Read the configuration first, as above.
+        text: AddParameter(name, "100") sets a constant value. Aspire then ignores the configuration. Read the configuration first, as in the code.
 - id: internals
   layout: content
   blocks:
@@ -286,19 +290,16 @@ slides:
     - - type: image
         src: img/test-sse-failure.png
         alt: Test output. LevelStream_OnEveryReplica_ReceivesEveryChange fails. Expected 100, 99, 98, 97, 96. Actual 100, 99, 98.
-  - type: columns
-    widths:
-    - 5
-    - 5
-    columns:
-    - - type: callout
+      - type: callout
         variant: warning
         title: The bug
         text: The database is correct. But only the replica that got the event tells its browsers.
-    - - type: callout
-        variant: accent
+      - type: callout
+        variant: warning
         title: With 1 instance
         text: The same test passes. Thus the bug stays hidden until production.
+  - type: text
+    text: <div class="slide-badge" style="position:absolute;top:28px;right:40px;padding:4px 10px;border:1.5px solid var(--color-accent);border-radius:999px;color:var(--text-accent);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;line-height:1;">▶ Demo</div>
 - id: project-a
   layout: content
   blocks:
@@ -421,6 +422,8 @@ slides:
         variant: trust
         title: Generated by aspire publish
         text: The secrets come from <code>.env</code>.
+  - type: text
+    text: <div class="slide-badge" style="position:absolute;top:28px;right:40px;padding:4px 10px;border:1.5px solid var(--color-accent);border-radius:999px;color:var(--text-accent);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;line-height:1;">▶ Demo</div>
 - id: kubernetes-kamal
   layout: content
   blocks:
@@ -460,12 +463,14 @@ slides:
     columns:
     - - type: callout
         variant: warning
-        title: Kubernetes is stable
+        title: 'Kubernetes: complete the chart'
         text: Use Helm 4. The chart has no health probes yet. Plan time to complete it.
     - - type: callout
         variant: trust
         title: Kamal
         text: Deploys containers to plain servers over SSH. It needs no Kubernetes. <a href="https://kamal-deploy.org/" style="color:var(--text-trust);">kamal-deploy.org</a>
+  - type: text
+    text: <div class="slide-badge" style="position:absolute;top:28px;right:40px;padding:4px 10px;border:1.5px solid var(--color-accent);border-radius:999px;color:var(--text-accent);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;line-height:1;">▶ Demo</div>
 - id: kamal-mapping
   layout: content
   blocks:
@@ -520,20 +525,15 @@ slides:
   - type: heading
     label: AI
     title: 'Aspire MCP: the agent sees the running app'
-  - type: text
-    text: The MCP server gives the agent the resources, logs and traces of the running app. Not only the code.
-  - type: code
-    language: bash
-    code: 'aspire agent init    # sets up MCP and the Aspire skills for Claude Code, Copilot or OpenCode
-
-      '
   - type: columns
     widths:
-    - 4
-    - 6
+    - 5.4
+    - 4.6
     columns:
     - - type: steps
         steps:
+        - title: Set up
+          text: "<code>aspire agent init</code> gives the agent the resources, logs and traces of the running app. Not only the code."
         - title: Prompt
           text: Why does replica 2 not stream the new level?
         - title: Logs
@@ -543,6 +543,8 @@ slides:
     - - type: image
         src: img/mcp-agent-answer.png
         alt: Agent session. The agent calls list_structured_logs two times. The page streams from server-xyzjuknq, RabbitMQ gives every second event to server-khhdbtbw, thus the page skips 49 and 39.
+  - type: text
+    text: <div class="slide-badge" style="position:absolute;top:28px;right:40px;padding:4px 10px;border:1.5px solid var(--color-accent);border-radius:999px;color:var(--text-accent);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;line-height:1;">▶ Demo</div>
 - id: lessons
   layout: content
   title: TL;DR
