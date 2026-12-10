@@ -85,6 +85,10 @@ var server = builder.AddDotnetProject("server", "../CookieJar.Server")
 
 server.WithUrl($"{server.GetEndpoint("http")}/scalar", "Scalar");
 
+// The fix for 2 replicas: CookieJar__LevelChanges=postgres sends each level change to every replica
+if (builder.Configuration["CookieJar:LevelChanges"] is { } levelChanges)
+    server.WithEnvironment("CookieJar__LevelChanges", levelChanges);
+
 // Declared after the server: Kamal makes the first app the primary one that owns all accessories
 builder.AddPythonApp("cookie-sensor", "../cookie-sensor", "sensor.py")
     .WithReference(rabbitmq)

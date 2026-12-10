@@ -21,6 +21,7 @@ builder.Services.AddOptions<CookieJarOptions>()
 builder.Services.AddDbContextFactory<CookieJarDbContext>();
 builder.Services.AddSingleton<CookieJarService>();
 builder.Services.AddHostedService<CookieSensorConsumer>();
+builder.Services.AddHostedService<LevelChangeListener>();
 
 var app = builder.Build();
 
