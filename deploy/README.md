@@ -62,7 +62,7 @@ If `~/.docker/config.json` has `"credsStore": "desktop"`, remove it — `docker-
 dotnet publish src/CookieJar.Server/CookieJar.Server.csproj \
   /t:PublishContainer \
   -p ContainerRegistry=localhost:5001 \
-  -p ContainerImageName=cookiejar-server \
+  -p ContainerRepository=cookiejar-server \
   -p ContainerImageTag=latest
 
 docker build \

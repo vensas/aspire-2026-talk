@@ -15,27 +15,27 @@ dotnet build src/CookieJar.sln
 # First start: creates the Postgres volume (EF error badge on the very first start only)
 (cd src && aspire start && aspire stop)
 
-# Slide 14: local registry and images (Podman must allow the insecure registry)
+# Slide 16: local registry and images (Podman must allow the insecure registry)
 grep -q 'localhost:5001' ~/.config/containers/registries.conf || \
   printf '\n[[registry]]\nlocation = "localhost:5001"\ninsecure = true\n' >> ~/.config/containers/registries.conf
 podman machine ssh 'grep -q localhost:5001 /etc/containers/registries.conf || { printf "\n[[registry]]\nlocation = \"localhost:5001\"\ninsecure = true\n" | sudo tee -a /etc/containers/registries.conf; sudo systemctl restart podman.socket; }'
 docker run -d -p 5001:5000 --name local-registry --restart=always registry:2
 dotnet publish src/CookieJar.Server/CookieJar.Server.csproj /t:PublishContainer \
-  -p ContainerRegistry=localhost:5001 -p ContainerImageName=cookiejar-server -p ContainerImageTag=latest
+  -p ContainerRegistry=localhost:5001 -p ContainerRepository=cookiejar-server -p ContainerImageTag=latest
 docker build -t localhost:5001/cookiejar-cookie-sensor:latest src/cookie-sensor
 docker push localhost:5001/cookiejar-cookie-sensor:latest
 docker build -t localhost:5001/cookiejar-frontend:latest src/frontend
 docker push localhost:5001/cookiejar-frontend:latest
 lsof -i :3000                        # must be empty
 
-# Slide 15: Kubernetes (scripts use the minikube context explicitly)
+# Slide 17: Kubernetes (scripts use the minikube context explicitly)
 minikube start                       # stale profile ("no such container"): minikube delete, then again
 kubectl config use-context <your-context>   # minikube start switches the current context
 ./deploy/kubernetes/1-publish.sh
 ./deploy/kubernetes/2-fix.sh
 ./deploy/kubernetes/3-build.sh
 
-# Slide 15: Kamal (no commit between 3-build-push.sh and the talk: 5-deploy.sh deploys the current commit)
+# Slide 18: Kamal (no commit between 3-build-push.sh and the talk: 5-deploy.sh deploys the current commit)
 brew install --cask multipass
 gem install kamal ed25519 bcrypt_pbkdf
 ./deploy/kamal/1-setup-vm.sh         # first VM boot can take > 10 min: multipass start kamal-demo, then run it again
@@ -43,19 +43,19 @@ gem install kamal ed25519 bcrypt_pbkdf
 ./deploy/kamal/3-build-push.sh
 ./deploy/kamal/4-setup.sh
 
-# Slide 17: Aspire MCP for Claude Code (skip if configured globally)
+# Slide 20: Aspire MCP for Claude Code (skip if configured globally)
 aspire agent init --agents claude --mcp
 ```
 
-## Slide 5 — One AppHost for three languages
+## Slide 6 — One AppHost for three languages
 
 ```sh
-cd src && aspire run                 # terminal 1, keep running until slide 17
+cd src && aspire run                 # terminal 1, keep running until slide 20
 ```
 
 Dashboard login link → **Overview** → **Graph** (top right)
 
-## Slide 6 — Logs, traces and metrics
+## Slide 7 — Logs, traces and metrics
 
 ```sh
 open https://localhost:17205/traces
@@ -63,15 +63,26 @@ open https://localhost:17205/traces
 
 `deliver cookie-taken` alternates between the two `server-…` replicas · optional: **Overview** → **Summary**
 
-## Slide 11 — Two replicas show a bug
+## Slide 12 — Two replicas show a bug
 
 ```sh
 dotnet run --project src/CookieJar.Tests -- -explicit only      # terminal 2, ~1 min
 ```
 
-Expected: `[100, 99, 98, 97, 96]` · Actual: `[100, 99, 98]`
+Expected: `[100, 99, 98, 97, 96]` · Actual: `[100, 99, 97]` (only the events of that replica)
 
-## Slide 14 — Docker Compose
+## Slide 13 — The fix
+
+```sh
+code src/CookieJar.Server/Services/LevelChangeListener.cs
+CookieJar__LevelChanges=postgres dotnet run --project src/CookieJar.Tests -- -explicit only   # ~30 s
+```
+
+Expected: `Failed: 0`.
+
+The switch is an environment variable of the test run, not a change in `AppHost.cs`: the AppHost reads `CookieJar:LevelChanges` from its configuration and passes it to the server only if it is set. Without the variable the bug stays — `aspire run` keeps it for slide 20. (`CookieJar__LevelChanges=postgres aspire run` would start the app with the fix.)
+
+## Slide 16 — Docker Compose
 
 ```sh
 ./deploy/docker-compose/1-publish.sh
@@ -81,7 +92,7 @@ code deploy/output/docker-compose/docker-compose.yaml
 open http://localhost:3000
 ```
 
-## Slide 15 — Kubernetes and Kamal
+## Slide 17 — Kubernetes
 
 ```sh
 ./deploy/kubernetes/1-publish.sh
@@ -94,6 +105,8 @@ kubectl --context minikube get pods -n cookiejar
 open http://localhost:8080
 ```
 
+## Slide 18 — Kamal
+
 ```sh
 ./deploy/kamal/2-publish.sh
 code deploy/output/kamal/config/deploy.yml
@@ -103,7 +116,7 @@ open "http://frontend.$(multipass info kamal-demo | awk '/IPv4/ { print $2 }').n
 
 nip.io needs DNS: the first request can time out — reload once.
 
-## Slide 17 — Aspire MCP
+## Slide 20 — Aspire MCP
 
 ```sh
 curl -X POST http://localhost:5448/api/cookiejar/refill     # an empty jar streams no changes
