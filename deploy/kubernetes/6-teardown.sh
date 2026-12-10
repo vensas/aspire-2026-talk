@@ -3,11 +3,13 @@
 # Run from the repository root.
 set -euo pipefail
 
+KUBE_CONTEXT="${KUBE_CONTEXT:-minikube}"
+
 echo "Uninstalling Helm release 'cookiejar'..."
-helm uninstall cookiejar --namespace cookiejar 2>/dev/null || echo "  (release not found — skipping)"
+helm uninstall cookiejar --kube-context "$KUBE_CONTEXT" --namespace cookiejar 2>/dev/null || echo "  (release not found — skipping)"
 
 echo "Deleting namespace 'cookiejar'..."
-kubectl delete namespace cookiejar 2>/dev/null || echo "  (namespace not found — skipping)"
+kubectl --context "$KUBE_CONTEXT" delete namespace cookiejar 2>/dev/null || echo "  (namespace not found — skipping)"
 
 echo ""
 read -r -p "Stop minikube as well? [y/N] " STOP_MINIKUBE

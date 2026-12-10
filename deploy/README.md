@@ -6,9 +6,9 @@ Three deployment targets, all driven by the Aspire AppHost.
 
 ## 0. Prerequisites
 
-- [Aspire CLI](https://aspire.dev/docs/cli): `dotnet tool install -g aspire`
+- [Aspire CLI](https://get.aspire.dev) 17 — the AppHost needs its bundle (DCP, dashboard)
 - Docker (for Docker Compose and Kamal)
-- Helm + kubectl (for Kubernetes)
+- Helm 4 + kubectl (for Kubernetes)
 - [Kamal](https://kamal-deploy.org/): `gem install kamal`
 - [Multipass](https://multipass.run) (for local Kamal testing): `brew install --cask multipass`
 - Python3
@@ -62,11 +62,11 @@ If `~/.docker/config.json` has `"credsStore": "desktop"`, remove it — `docker-
 dotnet publish src/CookieJar.Server/CookieJar.Server.csproj \
   /t:PublishContainer \
   -p ContainerRegistry=localhost:5001 \
-  -p ContainerImageName=cookiejar-server \
+  -p ContainerRepository=cookiejar-server \
   -p ContainerImageTag=latest
 
 docker build \
-  -f deploy/output/docker-compose/cookie-sensor.Dockerfile \
+  -f src/cookie-sensor/Dockerfile \
   -t localhost:5001/cookiejar-cookie-sensor:latest \
   src/cookie-sensor
 docker push localhost:5001/cookiejar-cookie-sensor:latest
@@ -91,7 +91,7 @@ docker push localhost:5001/cookiejar-frontend:latest
 ./deploy/kubernetes/5-forward.sh   # kubectl port-forward → localhost:8080
 ```
 
-The Aspire Kubernetes provider is a **Preview** feature. The generated Helm chart is a starting point — `2-fix.sh` patches two known gaps: volume names with dots are invalid in Kubernetes, and the provider does not yet emit liveness/readiness probes from `WithHttpHealthCheck`.
+The Aspire Kubernetes provider is stable since Aspire 17 and needs Helm 4. The generated Helm chart is still a starting point — `2-fix.sh` patches two known gaps: volume names with dots are invalid in Kubernetes, and the provider does not yet emit liveness/readiness probes from `WithHttpHealthCheck`.
 
 ---
 

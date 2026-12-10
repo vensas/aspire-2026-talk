@@ -4,7 +4,7 @@ date: '2026-12-10'
 output_file: aspire-in-practice-it-tage-2026-12-10
 lang: en
 title: Aspire in Practice
-theme: dark
+theme: contrast
 type: slides
 slides:
 - id: cover
@@ -19,9 +19,9 @@ slides:
     - - alt: Sven Hennessen
         src: avatar.jpg
         type: image
-      - text: <strong style="color:var(--text-primary);font-size:19px;">Sven Hennessen</strong><br><span style="color:var(--text-accent);">vensas GmbH</span>
+      - text: <strong style="color:var(--text-primary);font-size:19px;">Sven Hennessen</strong>
         type: text
-    - - text: <div style="flex:1;height:100%;box-sizing:border-box;margin:0;padding:20px 24px;background:rgba(106,190,167,0.10);border:1px solid rgba(106,190,167,0.35);border-radius:10px;display:flex;flex-direction:column;justify-content:center;gap:16px;"> <div style="display:flex;gap:12px;align-items:flex-start;"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;"><strong style="color:var(--text-accent);">Almost 20 years</strong> of software development and architecture</span></div> <div style="display:flex;gap:12px;align-items:flex-start;"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;"><strong style="color:var(--text-accent);">Co-founder and co-managing director</strong> of vensas GmbH, founded in 2023</span></div> <div style="display:flex;gap:12px;align-items:flex-start;"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;">Consulting and development of <strong style="color:var(--text-accent);">business software</strong> for medium-sized companies</span></div> <div style="display:flex;gap:12px;align-items:flex-start;"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;">Away from the computer — <strong style="color:var(--text-accent);">hiking</strong>, <strong style="color:var(--text-accent);">cycling</strong> and <strong style="color:var(--text-accent);">snowboarding</strong></span></div> </div>
+    - - text: <div style="flex:1;height:100%;box-sizing:border-box;margin:0;padding:20px 24px;background:rgba(106,190,167,0.10);border:1px solid rgba(106,190,167,0.35);border-radius:10px;display:flex;flex-direction:column;justify-content:center;gap:16px;"> <div style="display:flex;gap:12px;align-items:flex-start;"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;"><strong style="color:var(--text-accent);">Almost 20 years</strong> of software development and architecture</span></div> <div style="display:flex;gap:12px;align-items:flex-start;"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;"><strong style="color:var(--text-accent);">Co-founder and co-managing director</strong> of vensas GmbH, founded in 2023</span></div> <div style="display:flex;gap:12px;align-items:flex-start;"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;">Consulting and software development in <strong style="color:var(--text-accent);">production critical environments</strong> (e.g. ERP procurement &amp; industrial MES)</span></div> <div style="display:flex;gap:12px;align-items:flex-start;"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;">Away from the computer — <strong style="color:var(--text-accent);">hiking</strong>, <strong style="color:var(--text-accent);">cycling</strong> and <strong style="color:var(--text-accent);">snowboarding</strong></span></div> </div>
         type: text
     type: columns
     widths:
@@ -55,40 +55,37 @@ slides:
       title: Aspire on its own
       text: Not tied to .NET releases. Its own version numbers.
   - type: text
-    text: This talk uses Aspire 13.6 on .NET 10.
+    text: This talk uses Aspire 17 on .NET 10.
 - id: demo-app
   layout: content
   blocks:
   - type: heading
-    label: Local development
     title: 'The demo app: the cookie jar'
   - type: columns
     widths:
-    - 6
-    - 4
+    - 7.4
+    - 2.6
     columns:
     - - type: text
         text: A sensor takes cookies from the office cookie jar. The page shows the fill level in real time.
-      - type: table
-        rows:
-        - key: Sensor
-          value: Python, sends cookie-taken events
-        - key: Broker
-          value: RabbitMQ
-        - key: Server
-          value: ASP.NET Core and EF Core, two replicas
-        - key: Database
-          value: PostgreSQL
-        - key: Frontend
-          value: React and Vite, Server-Sent Events
+      - type: text
+        text: <div style="display:grid;grid-template-columns:1fr 100px 1fr 78px 1fr 76px 1fr;grid-template-rows:auto 56px auto;align-items:stretch;margin-top:18px;"><div style="grid-column:1;grid-row:1;padding:10px 12px;border-radius:10px;border:1px solid var(--slide-border);background:var(--slide-bg-card);text-align:center;"><div style="font-size:17px;font-weight:700;">Sensor</div><div style="font-size:14px;color:var(--text-secondary);margin-top:2px;">Python</div></div><div style="grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;"><span style="font-size:13px;color:var(--text-secondary);white-space:nowrap;">cookie-taken</span><span style="font-size:22px;">→</span></div><div style="grid-column:3;grid-row:1;padding:10px 12px;border-radius:10px;border:1px solid var(--slide-border);background:var(--slide-bg-card);text-align:center;"><div style="font-size:17px;font-weight:700;">RabbitMQ</div><div style="font-size:14px;color:var(--text-secondary);margin-top:2px;">broker</div></div><div style="grid-column:4;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;"><span style="font-size:13px;color:var(--text-secondary);white-space:nowrap;">consume</span><span style="font-size:22px;">→</span></div><div style="grid-column:5;grid-row:1;padding:10px 12px;border-radius:10px;border:1px solid var(--slide-border);background:var(--slide-bg-card);text-align:center;border:2px solid var(--color-primary);"><div style="font-size:17px;font-weight:700;">Server</div><div style="font-size:14px;color:var(--text-secondary);margin-top:2px;">ASP.NET Core</div></div><div style="grid-column:6;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;"><span style="font-size:13px;color:var(--text-secondary);white-space:nowrap;">REST, SSE</span><span style="font-size:22px;">⇄</span></div><div style="grid-column:7;grid-row:1;padding:10px 12px;border-radius:10px;border:1px solid var(--slide-border);background:var(--slide-bg-card);text-align:center;"><div style="font-size:17px;font-weight:700;">Frontend</div><div style="font-size:14px;color:var(--text-secondary);margin-top:2px;">React and Vite</div></div><div style="grid-column:5;grid-row:2;display:flex;align-items:center;justify-content:center;gap:8px;"><span style="font-size:22px;">↓</span><span style="font-size:13px;color:var(--text-secondary);">EF Core</span></div><div style="grid-column:5;grid-row:3;padding:10px 12px;border-radius:10px;border:1px solid var(--slide-border);background:var(--slide-bg-card);text-align:center;"><div style="font-size:17px;font-weight:700;">PostgreSQL</div><div style="font-size:14px;color:var(--text-secondary);margin-top:2px;">the fill level</div></div><div style="grid-column:1 / 4;grid-row:3;align-self:center;font-size:15px;"><strong>2 replicas</strong> of the server. RabbitMQ gives each event to one of them.</div></div>
     - - type: image
         src: img/keksdose-frontend.png
         alt: The cookie jar page. The level is 89, with a button to refill the jar.
+- id: problem
+  layout: content
+  blocks:
+  - type: heading
+    title: What problem does Aspire solve?
+  - type: text
+    text: The cookie jar has five parts. Each tool knows only some of them.
+  - type: text
+    text: '<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:10px;row-gap:9px;margin-top:4px;"><div style="grid-row:1;grid-column:1;padding:9px 14px;border-radius:10px;border:1px solid var(--slide-border);background:var(--slide-bg-card);"><div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-accent);">Frontend</div><div style="font-size:16px;margin-top:2px;">React</div></div><div style="grid-row:1;grid-column:2;padding:9px 14px;border-radius:10px;border:1px solid var(--slide-border);background:var(--slide-bg-card);"><div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-accent);">Server</div><div style="font-size:16px;margin-top:2px;">ASP.NET Core</div></div><div style="grid-row:1;grid-column:3;padding:9px 14px;border-radius:10px;border:1px solid var(--slide-border);background:var(--slide-bg-card);"><div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-accent);">Database</div><div style="font-size:16px;margin-top:2px;">PostgreSQL</div></div><div style="grid-row:1;grid-column:4;padding:9px 14px;border-radius:10px;border:1px solid var(--slide-border);background:var(--slide-bg-card);"><div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-accent);">Broker</div><div style="font-size:16px;margin-top:2px;">RabbitMQ</div></div><div style="grid-row:1;grid-column:5;padding:9px 14px;border-radius:10px;border:1px solid var(--slide-border);background:var(--slide-bg-card);"><div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-accent);">Sensor</div><div style="font-size:16px;margin-top:2px;">Python</div></div><div style="grid-row:2;grid-column:1 / 3;min-width:0;padding:8px 14px;border-radius:8px;border:1px solid var(--slide-border);display:flex;gap:12px;align-items:baseline;white-space:nowrap;"><strong style="font-family:Menlo,monospace;font-size:15px;">.env</strong><span style="font-size:16px;">ports and URLs, by hand</span></div><div style="grid-row:2;grid-column:3 / 5;min-width:0;padding:8px 14px;border-radius:8px;border:1px solid var(--slide-border);display:flex;gap:12px;align-items:baseline;white-space:nowrap;"><strong style="font-family:Menlo,monospace;font-size:15px;">docker-compose.yml</strong><span style="font-size:16px;">local containers</span></div><div style="grid-row:3;grid-column:1 / 6;min-width:0;padding:8px 14px;border-radius:8px;border:1px solid var(--slide-border);display:flex;gap:12px;align-items:baseline;white-space:nowrap;"><strong style="font-family:Menlo,monospace;font-size:15px;">devcontainer.json</strong><span style="font-size:16px;">the same tools for each developer</span></div><div style="grid-row:4;grid-column:2 / 4;min-width:0;padding:8px 14px;border-radius:8px;border:1px solid var(--slide-border);display:flex;gap:12px;align-items:baseline;white-space:nowrap;"><strong style="font-family:Menlo,monospace;font-size:15px;">Testcontainers</strong><span style="font-size:16px;">the database in the tests</span></div><div style="grid-row:5;grid-column:1 / 6;min-width:0;padding:8px 14px;border-radius:8px;border:1px solid var(--slide-border);display:flex;gap:12px;align-items:baseline;white-space:nowrap;"><strong style="font-family:Menlo,monospace;font-size:15px;">Helm chart, deploy.yml</strong><span style="font-size:16px;">the same app again, for production</span></div><div style="grid-row:6;grid-column:1 / 6;margin-top:4px;padding:11px 16px;border-radius:8px;background:var(--color-trust);color:var(--color-primary);display:flex;gap:12px;align-items:baseline;white-space:nowrap;"><strong style="font-size:18px;">Aspire AppHost</strong><span style="font-size:17px;">one app model in code: run, observe, test and deploy</span></div></div>'
 - id: apphost
   layout: content
   blocks:
   - type: heading
-    label: Local development
     title: One AppHost for three languages
   - type: columns
     widths:
@@ -99,8 +96,8 @@ slides:
         language: csharp
         filename: AppHost.cs
         code: |
-          var server = builder
-            .AddProject<Projects.CookieJar_Server>("server")
+          var server = builder.AddDotnetProject(
+              "server", "../CookieJar.Server")
             .WithReference(db).WaitFor(db)
             .WithReference(rabbitmq).WaitFor(rabbitmq)
             .WithReplicas(2);
@@ -116,6 +113,8 @@ slides:
     - - type: image
         src: img/dashboard-graph.png
         alt: The resource graph in the Aspire dashboard. Two server replicas, postgres, messaging, cookie-sensor and frontend. All are healthy.
+  - type: text
+    text: <div class="slide-badge" style="position:absolute;top:52px;right:88px;padding:4px 10px;border:1.5px solid var(--color-accent);border-radius:999px;color:var(--text-accent);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;line-height:1;">▶ Demo</div>
 - id: dashboard
   layout: content
   blocks:
@@ -124,8 +123,8 @@ slides:
     title: Logs, traces and metrics in one dashboard
   - type: columns
     widths:
-    - 4
-    - 6
+    - 5
+    - 5
     columns:
     - - type: list
         title: What you get
@@ -138,7 +137,9 @@ slides:
         text: The two replicas take turns. RabbitMQ gives each event to one of them.
     - - type: image
         src: img/dashboard-traces.png
-        alt: The traces page. The cookie-taken events go to server-juwhhcaw and server-nsfcsabm in turns.
+        alt: The traces page. The cookie-taken events go to the two server replicas in turns.
+  - type: text
+    text: <div class="slide-badge" style="position:absolute;top:52px;right:88px;padding:4px 10px;border:1.5px solid var(--color-accent);border-radius:999px;color:var(--text-accent);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;line-height:1;">▶ Demo</div>
 - id: parameters
   layout: content
   blocks:
@@ -165,11 +166,11 @@ slides:
                   ?? "100");
     - - type: image
         src: img/dashboard-parameters.png
-        alt: The parameters tab in the dashboard. cookie-jar-capacity is 100, rabbitmq-password is hidden.
+        alt: The value card of cookie-jar-capacity in the dashboard. The value is 100. You can set it and save it to the user secrets.
       - type: callout
         variant: warning
         title: Watch out
-        text: AddParameter(name, "100") sets a constant value. Aspire then ignores the configuration. Read the configuration first, as above.
+        text: AddParameter(name, "100") sets a constant value. Aspire then ignores the configuration. Read the configuration first, as in the code.
 - id: internals
   layout: content
   blocks:
@@ -183,7 +184,7 @@ slides:
     cards:
     - variant: quality
       title: Annotation model
-      text: Each resource is an <code style="color:var(--text-primary);">IResource</code> with annotations. <code style="color:var(--text-primary);">Build()</code> makes the model real.
+      text: Each resource is an <code style="color:var(--text-primary);">IResource</code> with annotations. <code style="color:var(--text-primary);">Build()</code> creates the app from them.
     - variant: quality
       title: WithReference
       text: Gives connection strings and service URLs as environment variables. No ports in the code.
@@ -194,7 +195,7 @@ slides:
     label: Testing
     title: Test the real app
   - type: text
-    text: Aspire.Hosting.Testing starts your AppHost in the test. The test gets the same services and containers as <code>aspire run</code>.
+    text: "<code>Aspire.Hosting.Testing</code> starts your AppHost in the test. The test gets the same services and containers as <code>aspire run</code>."
   - type: columns
     widths:
     - 5
@@ -228,15 +229,15 @@ slides:
   - type: callout
     variant: info
     title: Recommendation
-    text: Run step 1 in each PR build. It takes less than 1 s. Step 2 starts the containers one time for all tests.
+    text: 'Run step 1 in every PR build: it takes less than 1 s. Step 2 starts real containers. Run it per PR or nightly, as its runtime allows.'
 - id: test-apphost
   layout: content
   blocks:
   - type: heading
     label: Testing
-    title: Prepare the AppHost for the test
+    title: The test owns its copy of the app model
   - type: text
-    text: Before <code>BuildAsync()</code>, the test can change the app model. Three changes make the test reliable.
+    text: Before <code>BuildAsync()</code>, the test changes three things in the app model.
   - type: code
     language: csharp
     filename: CookieJarAppFixture.cs
@@ -263,7 +264,7 @@ slides:
     label: Testing
     title: Two replicas show a bug
   - type: text
-    text: The test starts 2 server replicas, as in production. It sends 4 events. Each replica must stream all 4 to its browsers.
+    text: The AppHost starts 2 server replicas, as in production. The test opens one SSE stream to each replica. Then it sends 4 events.
   - type: columns
     widths:
     - 5
@@ -274,31 +275,67 @@ slides:
         filename: CookieJarTests.cs
         code: |
           // Start: 100. Each event takes 1 cookie.
+          // fixture.Replicas: the URL of each replica
           var streams = fixture.Replicas
               .Select(ReadLevelStreamAsync).ToList();
 
+          // RabbitMQ gives each event to 1 replica
           for (var i = 0; i < 4; i++)
               await PublishCookieTakenAsync(amount: 1);
 
+          // Each replica must stream all 4 changes
           foreach (var stream in streams)
               Assert.Equal([100, 99, 98, 97, 96],
                   await stream);
     - - type: image
         src: img/test-sse-failure.png
-        alt: Test output. LevelStream_OnEveryReplica_ReceivesEveryChange fails. Expected 100, 99, 98, 97, 96. Actual 100, 99, 98.
+        alt: Test output. LevelStream_OnEveryReplica_ReceivesEveryChange fails. Expected 100, 99, 98, 97, 96. Actual 100, 99, 97.
+      - type: callout
+        variant: warning
+        title: The bug
+        text: Each replica streams only the events that it got from RabbitMQ.
+      - type: callout
+        variant: warning
+        title: With 1 instance
+        text: The same test passes. The bug shows up only in production.
+  - type: text
+    text: <div class="slide-badge" style="position:absolute;top:52px;right:88px;padding:4px 10px;border:1.5px solid var(--color-accent);border-radius:999px;color:var(--text-accent);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;line-height:1;">▶ Demo</div>
+- id: replicas-fix
+  layout: content
+  blocks:
+  - type: heading
+    label: Testing
+    title: 'The fix: each replica gets each change'
+  - type: text
+    text: PostgreSQL <code>NOTIFY</code> sends each change to all replicas. The test does not change.
   - type: columns
     widths:
     - 5
     - 5
     columns:
-    - - type: callout
-        variant: warning
-        title: The bug
-        text: The database is correct. But only the replica that got the event tells its browsers.
-    - - type: callout
-        variant: accent
-        title: With 1 instance
-        text: The same test passes. Thus the bug stays hidden until production.
+    - - type: code
+        language: csharp
+        filename: CookieJarService.cs, LevelChangeListener.cs
+        code: |
+          // In the transaction that changes the level
+          await db.Database.ExecuteSqlAsync(
+            $"SELECT pg_notify('cookie_level', {level})");
+
+          // Each replica listens, then tells its browsers
+          connection.Notification += (_, e) =>
+              service.Broadcast(int.Parse(e.Payload));
+          await new NpgsqlCommand("LISTEN cookie_level",
+              connection).ExecuteNonQueryAsync(ct);
+          while (true) await connection.WaitAsync(ct);
+    - - type: image
+        src: img/test-sse-fix.png
+        alt: Test output. LevelStream_OnEveryReplica_ReceivesEveryChange passes. Failed 0.
+      - type: callout
+        variant: trust
+        title: The same test passes
+        text: Both replicas stream [100, 99, 98, 97, 96].
+  - type: text
+    text: <div class="slide-badge" style="position:absolute;top:52px;right:88px;padding:4px 10px;border:1.5px solid var(--color-accent);border-radius:999px;color:var(--text-accent);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;line-height:1;">▶ Demo</div>
 - id: project-a
   layout: content
   blocks:
@@ -333,12 +370,10 @@ slides:
           text: Only one replica migrates. The cron job runs one time per tick.
         - label: Outage
           text: The cache answers. Else 503 with Retry-After.
-        - label: Runtime
-          text: Nightly, about 8 minutes.
   - type: callout
     variant: info
     title: Recommendation
-    text: Run the E2E tests nightly. An environment variable turns the project on, thus the PR build skips it.
+    text: Run the E2E tests nightly, not in the PR build. An environment variable switches them on.
 - id: project-b
   layout: content
   blocks:
@@ -372,7 +407,7 @@ slides:
   - type: callout
     variant: info
     title: Recommendation
-    text: Make each external system unreachable in the test. Then no test can call it by mistake.
+    text: Block all external systems in the tests. No test can call them by mistake.
 - id: compose
   layout: content
   blocks:
@@ -415,18 +450,20 @@ slides:
     columns:
     - - type: callout
         variant: trust
-        title: Azure is a first-class target too
-        text: "<code>azd up</code> reads the same model. It is not part of this demo."
+        title: Azure
+        text: "<code>azd up</code> deploys the same model. Not in this demo."
     - - type: callout
         variant: trust
         title: Generated by aspire publish
         text: The secrets come from <code>.env</code>.
-- id: kubernetes-kamal
+  - type: text
+    text: <div class="slide-badge" style="position:absolute;top:52px;right:88px;padding:4px 10px;border:1.5px solid var(--color-accent);border-radius:999px;color:var(--text-accent);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;line-height:1;">▶ Demo</div>
+- id: kubernetes
   layout: content
   blocks:
   - type: heading
     label: Deployment
-    title: Kubernetes and Kamal
+    title: Kubernetes
   - type: columns
     widths:
     - 5
@@ -442,6 +479,46 @@ slides:
           // helm upgrade --install cookiejar \
           //     ./deploy/output/helm
     - - type: code
+        language: yaml
+        filename: helm/templates/server/deployment.yaml
+        code: |
+          kind: Deployment
+          metadata:
+            name: server-deployment
+          spec:
+            replicas: 2        # WithReplicas(2)
+            template:
+              spec:
+                containers:
+                  - name: server
+                    image: "{{ .Values…server_image }}"
+  - type: columns
+    widths:
+    - 5
+    - 5
+    columns:
+    - - type: callout
+        variant: warning
+        title: Complete the chart
+        text: The chart has no health probes and no ingress. Add them yourself.
+    - - type: callout
+        variant: trust
+        title: Stable
+        text: "<code>Aspire.Hosting.Kubernetes</code> is stable in Aspire 17. It needs Helm 4."
+  - type: text
+    text: <div class="slide-badge" style="position:absolute;top:52px;right:88px;padding:4px 10px;border:1.5px solid var(--color-accent);border-radius:999px;color:var(--text-accent);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;line-height:1;">▶ Demo</div>
+- id: kamal
+  layout: content
+  blocks:
+  - type: heading
+    label: Deployment
+    title: Kamal
+  - type: columns
+    widths:
+    - 5
+    - 5
+    columns:
+    - - type: code
         language: csharp
         filename: AppHost.cs
         code: |
@@ -453,19 +530,34 @@ slides:
           server.PublishAsKamalService((_, config) =>
               config.Proxy!.Healthcheck =
                   new() { Path = "/health" });
+    - - type: code
+        language: bash
+        filename: deploy/output/kamal
+        code: |
+          config/deploy.yml
+            # server, postgres and messaging
+          config/deploy.frontend.yml
+          config/deploy.cookie-sensor.yml
+          .kamal/secrets
+            # references only, no values
+          Dockerfile.server
+
+          kamal deploy -c config/deploy.yml
   - type: columns
     widths:
     - 5
     - 5
     columns:
     - - type: callout
-        variant: warning
-        title: Kubernetes is a preview
-        text: The Helm chart is a start, not the final chart. Plan time to complete it.
-    - - type: callout
         variant: trust
         title: Kamal
         text: Deploys containers to plain servers over SSH. It needs no Kubernetes. <a href="https://kamal-deploy.org/" style="color:var(--text-trust);">kamal-deploy.org</a>
+    - - type: callout
+        variant: warning
+        title: Community package
+        text: Open source. Not an official Aspire provider. <a href="https://github.com/vensas/aspire-hosting-kamal" style="color:var(--text-accent);">github.com/vensas/aspire-hosting-kamal</a>
+  - type: text
+    text: <div class="slide-badge" style="position:absolute;top:52px;right:88px;padding:4px 10px;border:1.5px solid var(--color-accent);border-radius:999px;color:var(--text-accent);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;line-height:1;">▶ Demo</div>
 - id: kamal-mapping
   layout: content
   blocks:
@@ -500,16 +592,16 @@ slides:
               - ConnectionStrings__cookiejardb
           accessories:
             postgres:
-              image: docker.io/library/postgres:18.3
+              image: docker.io/library/postgres:18.6
   - type: columns
     widths:
     - 5
     - 5
     columns:
     - - type: callout
-        variant: warning
-        title: Experimental API
-        text: "<code>ASPIREPIPELINES001</code>"
+        variant: trust
+        title: Aspire 17
+        text: The pipeline API is stable. No preview warnings.
     - - type: callout
         variant: trust
         title: Install
@@ -520,56 +612,40 @@ slides:
   - type: heading
     label: AI
     title: 'Aspire MCP: the agent sees the running app'
-  - type: text
-    text: The MCP server gives the agent the resources, logs and traces of the running app. Not only the code.
-  - type: code
-    language: bash
-    code: 'aspire agent init    # writes the MCP configuration for Claude Code, Copilot and others
-
-      '
   - type: columns
     widths:
-    - 4
-    - 6
+    - 5.4
+    - 4.6
     columns:
     - - type: steps
         steps:
+        - title: Set up
+          text: "<code>aspire agent init</code> gives the agent the resources, logs and traces of the running app."
         - title: Prompt
           text: Why does replica 2 not stream the new level?
         - title: Logs
           text: The agent reads the structured logs of both replicas through MCP.
         - title: Answer
-          text: The cause, with the log lines. You decide on the fix.
+          text: The cause, with the log lines.
     - - type: image
         src: img/mcp-agent-answer.png
         alt: Agent session. The agent calls list_structured_logs two times. The page streams from server-xyzjuknq, RabbitMQ gives every second event to server-khhdbtbw, thus the page skips 49 and 39.
+  - type: text
+    text: <div class="slide-badge" style="position:absolute;top:52px;right:88px;padding:4px 10px;border:1.5px solid var(--color-accent);border-radius:999px;color:var(--text-accent);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;line-height:1;">▶ Demo</div>
 - id: lessons
   layout: content
   title: TL;DR
   blocks:
   - type: steps
     steps:
-    - title: Use Aspire for local development now.
-      text: The full stack with one command, in any language, with OpenTelemetry.
-    - title: Test with the real AppHost and two replicas.
-      text: Aspire.Hosting.Testing shows the problems that one instance hides.
+    - title: Use Aspire for local development.
+      text: One command starts the full stack, with logs and traces.
+    - title: Test with the real AppHost and multiple replicas.
+      text: "<code>Aspire.Hosting.Testing</code> shows the problems that one instance hides."
     - title: Deploy from the same app model.
-      text: Azure and Compose are stable. Kubernetes is in preview. Kamal is a community package.
-    - title: 'AI: give the agent the running app with Aspire MCP.'
-      text: Resources, logs and traces are the context. A human decides on the fix.
-  - type: columns
-    widths:
-    - 5
-    - 5
-    columns:
-    - - type: callout
-        variant: warning
-        title: When Aspire adds little
-        text: One service alone. Or a platform team owns the deployment.
-    - - type: callout
-        variant: trust
-        title: Try it
-        text: "<code>aspire new</code>, then <code>aspire run</code>."
+      text: Azure, Compose and Kubernetes are stable. Kamal is a community package.
+    - title: 'AI: give the agent the running app with the Aspire CLI and Aspire MCP.'
+      text: The agent reads the logs and traces. Use it to debug, reproduce and compare with production.
 - blocks:
   - columns:
     - - text: <div class="card" style="background:var(--slide-bg-card);border:2px solid var(--highlight);"><div class="label" style="margin-bottom:12px;">Thank you</div><h3 style="margin-bottom:12px;">Questions?</h3><p style="font-size:15px;">Demo project and slides available at <a href="https://github.com/vensas/aspire-2026-talk" style="color:inherit;text-decoration:underline;">https://github.com/vensas/aspire-2026-talk</a></p><div style="margin-top:16px;display:flex;flex-direction:column;gap:10px;"><a href="https://www.linkedin.com/in/svenhennessen/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text-accent);"><span style="display:flex;align-items:center;"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex:0 0 auto;"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></span><span style="font-size:15px;font-weight:600;">https://www.linkedin.com/in/svenhennessen/</span></a><a href="mailto:kontakt@vensas.de" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text-accent);"><span style="display:flex;align-items:center;"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex:0 0 auto;"><path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6zm2 .5V18h16V6.5l-8 5-8-5zM4.6 6 12 10.6 19.4 6H4.6z"/></svg></span><span style="font-size:15px;font-weight:600;">kontakt@vensas.de</span></a><a href="https://vensas.de" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text-trust);"><span style="display:flex;align-items:center;"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex:0 0 auto;"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14A7.96 7.96 0 0 1 4 12c0-.69.1-1.36.26-2h3.38a16.6 16.6 0 0 0 0 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.07 16zm2.95-8H5.07a7.99 7.99 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.02 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66a14.9 14.9 0 0 1 0-4h4.68a14.9 14.9 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a7.99 7.99 0 0 1-4.33 3.56zM16.36 14a16.6 16.6 0 0 0 0-4h3.38a8 8 0 0 1 0 4h-3.38z"/></svg></span><span style="font-size:15px;font-weight:600;">vensas.de</span></a><a href="https://github.com/vensas/aspire-hosting-kamal" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text-trust);"><span style="display:flex;align-items:center;"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex:0 0 auto;"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></span><span style="font-size:15px;font-weight:600;">github.com/vensas/aspire-hosting-kamal</span></a></div></div>

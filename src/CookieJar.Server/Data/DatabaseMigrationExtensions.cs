@@ -1,4 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Storage;
+using Npgsql;
 
 namespace CookieJar.Server.Data;
 
@@ -16,6 +19,9 @@ public static class DatabaseMigrationExtensions
         await using var scope = app.Services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<CookieJarDbContext>();
         var logger = scope.ServiceProvider.GetRequiredService<ILogger<CookieJarDbContext>>();
+
+        // aspire run creates the database, a deployment does not — the lock needs it to exist
+        await EnsureDatabaseExistsAsync(db, ct);
 
         // A session-level advisory lock belongs to one connection — keep it open until the unlock
         await db.Database.OpenConnectionAsync(ct);
@@ -36,6 +42,22 @@ public static class DatabaseMigrationExtensions
         finally
         {
             await db.Database.CloseConnectionAsync();
+        }
+    }
+
+    private static async Task EnsureDatabaseExistsAsync(CookieJarDbContext db, CancellationToken ct)
+    {
+        var creator = db.GetService<IRelationalDatabaseCreator>();
+        if (await creator.ExistsAsync(ct))
+            return;
+
+        try
+        {
+            await creator.CreateAsync(ct);
+        }
+        catch (PostgresException e) when (e.SqlState == PostgresErrorCodes.DuplicateDatabase)
+        {
+            // The other replica created it first
         }
     }
 }

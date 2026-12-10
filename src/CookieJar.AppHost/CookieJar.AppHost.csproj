@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.6.4">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -6,22 +6,17 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <UserSecretsId>ba891fac-9f2e-4112-b3da-db1f2e79cca8</UserSecretsId>
-    <!-- Orchestration (DCP, dashboard) from NuGet, not the installed Aspire CLI — reproducible in tests and CI -->
-    <AspireUseCliBundle>false</AspireUseCliBundle>
-    <NoWarn>$(NoWarn);ASPIRE010</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\CookieJar.Server\CookieJar.Server.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <PackageReference Include="Aspire.Hosting.Docker" Version="13.6.4" />
-    <PackageReference Include="Aspire.Hosting.JavaScript" Version="13.6.4" />
-    <PackageReference Include="Aspire.Hosting.Kubernetes" Version="13.6.4-preview.1.26523.11" />
-    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="13.6.4" />
-    <PackageReference Include="Aspire.Hosting.Python" Version="13.6.4" />
-    <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="13.6.4" />
-    <PackageReference Include="Vensas.Aspire.Hosting.Kamal" Version="0.1.1" />
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.1" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
+    <PackageReference Include="Aspire.Hosting.Docker" Version="17.0.1" />
+    <PackageReference Include="Aspire.Hosting.JavaScript" Version="17.0.1" />
+    <PackageReference Include="Aspire.Hosting.Kubernetes" Version="17.0.1" />
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="17.0.1" />
+    <PackageReference Include="Aspire.Hosting.Python" Version="17.0.1" />
+    <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="17.0.1" />
+    <PackageReference Include="Vensas.Aspire.Hosting.Kamal" Version="0.2.0" />
   </ItemGroup>
 </Project>
